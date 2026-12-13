@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ibagué Invisible — La ciudad contada por quienes la viven</title>
+  <!-- FAVICON BANDERA DE IBAGUÉ CON RELIEVE Y SOMBRA -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='brillo' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.35'/%3E%3Cstop offset='50%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='10' width='54' height='46' rx='6' fill='%23181311'/%3E%3Cg transform='translate(4,8)'%3E%3Crect width='54' height='46' rx='5' fill='%23FCD116'/%3E%3Cpath d='M0 15.3 H54 V30.7 H0 Z' fill='%23007A3D'/%3E%3Cpath d='M0 30.7 H54 V41 Q54 46 49 46 H5 Q0 46 0 41 Z' fill='%23CE1126'/%3E%3Crect width='54' height='46' rx='5' fill='url(%23brillo)'/%3E%3Crect x='1.5' y='1.5' width='51' height='43' rx='4' fill='none' stroke='%23181311' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="collage-body">
+
+  <div class="layout-shell">
+    <!-- BARRA LATERAL IZQUIERDA (FIJA AL HACER SCROLL) -->
+    <aside class="sidebar-fanzine d-flex flex-column justify-content-between">
+      <div>
+        <div class="sidebar-top-bar">
+          <div class="sidebar-header">
+            <div class="corona-marca" aria-hidden="true">♛</div>
+            <div class="sidebar-titulo">IBAGUÉ</div>
+            <p class="sidebar-sub">
+              TIERRA DE MÚSICA, <strong>TRADICIÓN</strong> <span class="subrayado-tiza">Y GENTE BONITA</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnMenuMovil"
+            class="btn-menu-movil"
+            aria-expanded="false"
+            aria-controls="sidebarNavWrapper">
+            ☰ MENÚ
+          </button>
+        </div>
+
+        <div id="sidebarNavWrapper" class="sidebar-nav-collapse">
+          <nav class="nav flex-column sidebar-menu mt-3" id="sidebarNav" aria-label="Navegación principal">
+            <a class="nav-link active" href="#inicio"><span class="ico" aria-hidden="true">⌂</span> INICIO</a>
+            <a class="nav-link" href="#proyecto"><span class="ico" aria-hidden="true">✎</span> EL PROYECTO</a>
+            <a class="nav-link" href="#detalle-mapa"><span class="ico" aria-hidden="true">◎</span> MAPA Y TERRITORIOS</a>
+            <a class="nav-link" href="#doc-boqueron"><span class="ico" aria-hidden="true">▶</span> DOCUMENTAL • BOQUERÓN</a>
+            <a class="nav-link" href="#historieta-fritos"><span class="ico" aria-hidden="true">◈</span> HISTORIETA • CRA. 1 #64-57</a>
+            <a class="nav-link" href="#foto-hierberos"><span class="ico" aria-hidden="true">◫</span> FOTOGRAFÍA • CL. 16 #4-07</a>
+            <a class="nav-link" href="#cuentos-galarza"><span class="ico" aria-hidden="true">❖</span> NOVELA • CRA. 3 #18-109</a>
+            <a class="nav-link" href="#participa"><span class="ico" aria-hidden="true">✉</span> PARTICIPA</a>
+          </nav>
+
+          <!-- PASAPORTE DE SELLOS INTERACTIVO -->
+          <div class="pasaporte-box mt-3 d-none d-lg-block" aria-live="polite">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="pasaporte-titulo">BITÁCORA DE SELLOS</span>
+              <span id="contadorSellos" class="badge bg-warning text-dark">0/4</span>
+            </div>
+            <div class="d-flex justify-content-between gap-1 mt-2" id="gridSellosPasaporte">
+              <span class="sello-pasaporte" data-sello="doc-boqueron" title="Documental Boquerón">☕</span>
+              <span class="sello-pasaporte" data-sello="historieta-fritos" title="Historieta Cra. 1 #64-57">⚡</span>
+              <span class="sello-pasaporte" data-sello="foto-hierberos" title="Fotografía Cl. 16 #4-07">🌿</span>
+              <span class="sello-pasaporte" data-sello="cuentos-galarza" title="Novela Cra. 3 #18-109">📖</span>
+            </div>
+            <small id="textoPasaporte" class="d-block mt-1 text-center" style="font-size:0.68rem;color:#D6C7B2;">Explora las 4 crónicas para sellar tu ruta</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-pie mt-3">
+        <div class="guitarra-silueta" aria-hidden="true">♪ ♫</div>
+        <small>Una Mirada a lo Popular • Nov. 2026</small>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL DERECHO -->
+    <main class="main-fanzine">
+
+      <!-- HERO SUPERIOR -->
+      <header id="inicio" class="hero-collage">
+        <img src="assets/img/hero-ibague.jpg" alt="Panorámica de Ibagué, Nevado del Tolima y Catedral" class="hero-foto-fondo">
+        <div class="hero-vineta"></div>
+
+        <div class="barra-superior-der">
+          <div class="sello-ubicacion">
+            <span>Ibagué, Tolima</span>
+            <span class="corona-peq" aria-hidden="true">♛</span>
+          </div>
+        </div>
+
+        <div class="recorte-nota nota-cafe d-none d-xl-block">
+          <span>Una Mirada a lo Popular ♛</span>
+        </div>
+
+        <div class="tarjeta-titulo-rasgada">
+          <span class="cinta-masking cinta-top-izq" aria-hidden="true"></span>
+          <span class="cinta-masking cinta-top-der" aria-hidden="true"></span>
+          <h1 class="titulo-principal">
+            LA CIUDAD<br>
+            CONTADA<br>
+            POR QUIENES<br>
+            <span class="subrayado-rojo">LA VIVEN</span> <span class="corona-titulo" aria-hidden="true">♛</span>
+          </h1>
+          <p class="bajada-hero">
+            <strong>Ibagué Invisible:</strong> cuatro crónicas transmedia sobre los oficios cotidianos y la identidad urbana de nuestros barrios y calles.
+          </p>
+          <a href="#nuestras-historias" class="btn-explorar-ciudad">EXPLORAR LA CIUDAD &darr;</a>
+        </div>
+
+        <div class="nota-papel nota-frase-der d-none d-lg-block">
+          “La cultura también se vive en los pequeños grandes lugares.”
+        </div>
+
+        <div class="recorte-capital d-none d-lg-block">
+          <span>LA CAPITAL MUSICAL DE COLOMBIA</span>
+        </div>
+      </header>
+
+      <!-- 01. NUESTRAS HISTORIAS (CARTELES VERTICALES 3:4 COMPLETOS) -->
+      <section id="nuestras-historias" class="zona-papel-rasgado">
+        <div class="borde-rasgado-superior" aria-hidden="true"></div>
+
+        <div class="container-fluid px-3 px-md-4 pt-3 pb-4">
+          <div class="encabezado-historias d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="titulo-seccion-mano">NUESTRAS HISTORIAS</h2>
+              <p class="subtitulo-seccion-mano mb-0">Serie “Una mirada a lo popular” — Cuatro carteles, cuatro puntos reales de Ibagué.</p>
+            </div>
+            <p class="frase-anotacion mb-0">Personas reales, historias que nos conectan. ♡</p>
+          </div>
+
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+
+            <!-- 1. DOCUMENTAL -->
+            <div class="col">
+              <article class="ficha-historia h-100">
+                <span class="cinta-ficha" aria-hidden="true"></span>
+                <div class="marco-poster-vertical">
+                  <img src="assets/img/portada-documental.jpg" alt="Cartel El Color Tinto de la Montaña">
+                  <span class="badge-formato tag-documental">DOCUMENTAL</span>
+                </div>
+                <div class="cuerpo-ficha">
+                  <small class="text-danger fw-bold d-block mb-1">📍 Vía principal Boquerón – Variante</small>
+                  <h3>El Color Tinto de la Montaña</h3>
+                  <p>La vendedora de tintos en la conexión de Boquerón con la variante y las historias que la ciudad confía entre café y montaña.</p>
+                  <a href="#doc-boqueron" class="enlace-ficha">Ver corto documental  &rarr;</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- 2. HISTORIETA -->
+            <div class="col">
+              <article class="ficha-historia h-100">
+                <span class="cinta-ficha" aria-hidden="true"></span>
+                <div class="marco-poster-vertical">
+                  <img src="assets/img/portada-historieta.jpg" alt="Cartel La Heroína de los Fritos">
+                  <span class="badge-formato tag-historieta">HISTORIETA</span>
+                </div>
+                <div class="cuerpo-ficha">
+                  <small class="text-warning-emphasis fw-bold d-block mb-1">📍 Cra. 1 #64-57, Ibagué</small>
+                  <h3>La Heroína de los Fritos</h3>
+                  <p>Mamá de día, revolucionaria de noche: el puesto de arepas y fritos que enciende el cuartel general del barrio.</p>
+                  <a href="#historieta-fritos" class="enlace-ficha">Leer historieta &rarr;</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- 3. FOTOGRAFÍA -->
+            <div class="col">
+              <article class="ficha-historia h-100">
+                <span class="cinta-ficha" aria-hidden="true"></span>
+                <div class="marco-poster-vertical">
+                  <img src="assets/img/portada-hierbas.jpg" alt="Cartel Los Saberes de la 16">
+                  <span class="badge-formato tag-fotografia">FOTOGRAFÍA</span>
+                </div>
+                <div class="cuerpo-ficha">
+                  <small class="text-success fw-bold d-block mb-1">📍 Cl. 16 #4-07, Ibagué</small>
+                  <h3>Los Saberes de la 16</h3>
+                  <p>Luz Marina: de cultivar hierbas y vender 5 años en la calle a abrir su propio local de plantas, riegos y pociones.</p>
+                  <a href="#foto-hierberos" class="enlace-ficha">Ver reportaje &rarr;</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- 4. NOVELA / CUENTOS -->
+            <div class="col">
+              <article class="ficha-historia h-100">
+                <span class="cinta-ficha" aria-hidden="true"></span>
+                <div class="marco-poster-vertical">
+                  <img src="assets/img/portada-libros.jpg" alt="Cartel Cuentos del Galarza">
+                  <span class="badge-formato tag-cuentos">NOVELA CORTA</span>
+                </div>
+                <div class="cuerpo-ficha">
+                  <small class="fw-bold d-block mb-1" style="color:#6A3D8A;">📍 Cra. 3 #18-109 • Parque Galarza</small>
+                  <h3>Cuentos del Galarza</h3>
+                  <p>Cheno, Luz Mila y Luis: la resistencia y dignidad de los vendedores de libros usados que hoy mantienen vivas las letras en el Galarza.</p>
+                  <a href="#cuentos-galarza" class="enlace-ficha">Leer libro &rarr;</a>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. EL PROYECTO -->
+      <section id="proyecto" class="bloque-detalle py-5 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <div class="estampilla-postal d-none d-md-flex" aria-hidden="true">
+            <span>CORREO IBAGUÉ</span>
+            <strong>NOV 2026</strong>
+          </div>
+          <span class="etiqueta-sello">02 • EL PROYECTO</span>
+          <h2 class="titulo-bloque mt-3">UNA MIRADA A LO POPULAR: QUIENES CONSTRUYEN IDENTIDAD</h2>
+          <p class="pregunta-clave">¿Qué historias de nuestra ciudad pasan desapercibidas mientras hacemos nuestra vida cotidiana?</p>
+          <div class="row g-4 mt-1">
+            <div class="col-md-6">
+              <div class="ficha-papel-interior h-100">
+                <h3>Cuatro Formatos, Cuatro Esquinas Reales</h3>
+                <p class="small">Cada historia está anclada a una dirección real de Ibagué y narrada desde el lenguaje que mejor retrata su oficio:</p>
+                <ul class="small mb-0 ps-3">
+                  <li><strong>El Color Tinto de la Montaña:</strong> Vía principal que conecta al barrio Boquerón con la variante.</li>
+                  <li><strong>La Heroína de los Fritos:</strong> Cra. 1 #64-57, Ibagué, Tolima.</li>
+                  <li><strong>Los Saberes de la 16:</strong> Cl. 16 #4-07, Ibagué, Tolima.</li>
+                  <li><strong>Cuentos del Galarza:</strong> Cra. 3 #18-109 (Parque Galarza), Ibagué.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="ficha-papel-interior h-100 bg-white">
+                <h3>Equipo Realizador — Noviembre 2026</h3>
+                <p class="small mb-2">Investigación de campo, registro documental, ilustración, fotografía y narrativa escrita en Ibagué, Tolima.</p>
+                <div class="mt-2">
+                  <span class="team-pill">Claire Renteria</span>
+                  <span class="team-pill">David Fonseca</span>
+                  <span class="team-pill">Jean Rodriguez</span>
+                  <span class="team-pill">Mia Diaz</span>
+                  <span class="team-pill">Silvia Prada</span>
+                </div>
+                <p class="small text-muted mt-3 mb-0">“La cultura también se vive en los pequeños grandes lugares.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. MAPA ESTILO PERGAMINO ANTIGUO Y CONTEXTO TERRITORIAL -->
+      <section id="detalle-mapa" class="bloque-detalle py-4 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <span class="etiqueta-sello">03 • CARTOGRAFÍA ANTIGUA Y TERRITORIOS</span>
+          <h2 class="titulo-bloque mt-3">MAPA INTERACTIVO DE LOS 4 PUNTOS EXACTOS</h2>
+          <p class="mb-3">Haz clic directamente sobre cualquiera de los <strong>4 sellos en el mapa</strong> para consultar su dirección exacta, su contexto urbano y los datos curiosos del entorno.</p>
+
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+              <div class="marco-mapa-antiguo h-100">
+                <div id="mapaPrincipalIbague" class="mapa-principal h-100" aria-label="Mapa interactivo estilo pergamino de Ibagué"></div>
+                <div class="rosa-vientos-mapa" aria-hidden="true">N<br>O ✦ E<br>S</div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div id="panelPuntoPrincipal" class="ficha-papel-interior bg-white h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex gap-3 align-items-start mb-3">
+                    <img id="imgPunto" src="assets/img/portada-documental.jpg" alt="El Color Tinto de la Montaña" class="img-punto-vertical">
+                    <div>
+                      <span id="badgePunto" class="badge-formato tag-documental position-static d-inline-block mb-2">DOCUMENTAL</span>
+                      <h3 id="tituloPunto" class="fs-4 fw-bold mb-1">El Color Tinto de la Montaña</h3>
+                      <p id="subPunto" class="pregunta-clave fs-5 mb-0">📍 Vía principal Boquerón – Variante</p>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-1 mb-2" role="tablist">
+                    <button type="button" id="tabInfoHistoria" class="btn btn-sm btn-dark rounded-0 fw-bold flex-fill">Contexto del lugar</button>
+                    <button type="button" id="tabInfoCurioso" class="btn btn-sm btn-outline-dark rounded-0 fw-bold flex-fill">Datos curiosos</button>
+                  </div>
+
+                  <div class="p-3 border border-dark bg-light small mb-3" style="min-height: 115px;">
+                    <p id="textoTabMapa" class="mb-0">Corredor vial que articula el tradicional barrio Boquerón con la Variante de Ibagué, punto de paso obligado entre la vida vecinal de la ladera y la salida hacia el occidente.</p>
+                  </div>
+                </div>
+                <a id="linkPunto" href="#doc-boqueron" class="btn-explorar-ciudad align-self-start">ABRIR CRÓNICA COMPLETA &darr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. DOCUMENTAL: EL COLOR TINTO DE LA MONTAÑA -->
+      <section id="doc-boqueron" class="bloque-detalle py-4 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <span class="etiqueta-sello">04 • CORTO DOCUMENTAL • BOQUERÓN</span>
+          <h2 class="titulo-bloque mt-3">EL COLOR TINTO DE LA MONTAÑA</h2>
+          <p class="pregunta-clave mb-3">“Una mirada a lo popular — Vía principal que conecta al barrio Boquerón con la variante.”</p>
+
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+              <div class="webdoc-stage" id="contenedorVideoDoc">
+                <div id="caratulaDoc" class="caratula-doc">
+                  <img src="assets/img/portada-documental.jpg" alt="Carátula El Color Tinto de la Montaña" class="caratula-blur-bg" aria-hidden="true">
+                  <img src="assets/img/portada-documental.jpg" alt="Cartel El Color Tinto de la Montaña" class="caratula-poster-full">
+                  <div class="caratula-doc-overlay">
+                    <button type="button" id="btnIniciarDoc" class="btn-play-caratula">
+                      ▶ REPRODUCIR CORTO DOCUMENTAL (01:59)
+                    </button>
+                  </div>
+                </div>
+
+                <video
+                  id="videoDocumental"
+                  class="w-100 d-block"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/img/portada-documental.jpg">
+                  <source src="assets/video/documental-boqueron.jpg.mp4" type="video/mp4">
+                  <source src="assets/video/documental-boqueron.mp4" type="video/mp4">
+                  Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="ficha-papel-interior h-100">
+                <h3>Ficha del Territorio</h3>
+                <p class="small mb-2"><strong>Ubicación exacta:</strong> Vía principal que conecta al barrio Boquerón con la variante, Ibagué.</p>
+                <p class="small mb-2"><strong>Sinopsis:</strong> Retrato cercano de la cotidianidad popular en Boquerón, donde el tinto acompaña las conversaciones, la familia y el ritmo del barrio junto a la montaña.</p>
+                <hr class="border-dark">
+                <h4 class="fs-6 fw-bold">Sobre este sector de Boquerón</h4>
+                <p class="small mb-0">Esta vía de enlace conecta la vida vecinal de Boquerón con el flujo constante de la Variante de Ibagué. Su clima fresco de piedemonte hace que compartir un tinto sea excusa para detener el afán y conversar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. HISTORIETA: LA HEROÍNA DE LOS FRITOS (PORTADA + 4 LÁMINAS REALES) -->
+      <section id="historieta-fritos" class="bloque-detalle py-4 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <span class="etiqueta-sello">05 • HISTORIETA • CRA. 1 #64-57</span>
+          <h2 class="titulo-bloque mt-3">LA HEROÍNA DE LOS FRITOS: MAMÁ DE DÍA, REVOLUCIONARIA DE NOCHE</h2>
+          <p class="pregunta-clave mb-3">“El delantal es su armadura — Cra. 1 #64-57, Ibagué.”</p>
+
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+              <div class="comic-frame-box">
+                <img id="visorComic" src="assets/img/portada-historieta.jpg" alt="La Heroína de los Fritos" class="img-comic-visor">
+                <div id="comicSfxBadge" class="comic-sfx-badge">¡ZRAAAP!</div>
+                <button type="button" id="btnAmpliarComic" class="btn-ampliar-comic" title="Ver lámina en tamaño completo">🔍 Ampliar lámina</button>
+              </div>
+
+              <div class="comic-speech-bubble">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                  <strong id="comicPanelTitle" class="text-danger">PORTADA — LA HEROÍNA DE LOS FRITOS</strong>
+                  <span id="comicSfxTag" class="badge bg-dark">Capítulo 1 • Cra. 1 #64-57</span>
+                </div>
+                <p id="comicDialogo" class="mb-0 small">“De día es una mamá más en el ruido de Ibagué; de noche, al amarrarse el delantal, enciende el cuartel general del barrio.”</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="ficha-papel-interior h-100">
+                <h3>Páginas de la Historieta</h3>
+                <p class="small mb-2">Explora la portada y las 4 páginas ilustradas a mano (haz clic en cualquier miniatura o en <strong>Ampliar lámina</strong>):</p>
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button type="button" id="btnPrevComic" class="btn-explorar-mapa py-1 px-2">&larr; Anterior</button>
+                  <button type="button" id="btnNextComic" class="btn-explorar-ciudad py-1 px-2">Siguiente &rarr;</button>
+                  <button type="button" id="btnComicSfx" class="btn-fanzine-rojo py-1 px-2" aria-pressed="true">⚡ Sonido: ON</button>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-3" id="comicThumbs" role="group" aria-label="Páginas de la historieta"></div>
+
+                <div class="bg-white border border-2 border-dark p-3 small">
+                  <strong class="d-block mb-1">📍 Ubicación exacta: Cra. 1 #64-57, Ibagué</strong>
+                  <p class="mb-2">En esta esquina de Ibagué, el puesto de arepas y fritos no solo alimenta al barrio: es el punto donde los vecinos se informan, se cuidan y se organizan.</p>
+                  <p class="mb-0"><strong>Nota de cierre:</strong> <em>“Entre fritos también se cuentan historias. Continuará en el capítulo 2...”</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. REPORTAJE FOTOGRÁFICO: LOS SABERES DE LA 16 -->
+      <section id="foto-hierberos" class="bloque-detalle py-4 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <span class="etiqueta-sello">06 • REPORTAJE FOTOGRÁFICO • CL. 16 #4-07</span>
+          <h2 class="titulo-bloque mt-3">LOS SABERES DE LA 16: LUZ MARINA</h2>
+          <p class="pregunta-clave mb-3">“De cultivar la tierra y vender en la calle a levantar su propio localcito en la Cl. 16 #4-07.”</p>
+
+          <!-- FICHA BIOGRÁFICA Y CONTEXTO DE LA CL. 16 #4-07 -->
+          <div class="ficha-papel-interior mb-4">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-3 text-center">
+                <img src="assets/img/portada-hierbas.jpg" alt="Cartel Los Saberes de la 16" class="img-poster-ficha">
+              </div>
+              <div class="col-md-5">
+                <h3 class="mb-2">Protagonista: Luz Marina</h3>
+                <p class="small mb-2">
+                  Antes de tener su espacio propio, <strong>Luz Marina</strong> trabajaba directamente cultivando las hierbas aromáticas y medicinales. Con ese conocimiento de la tierra, empezó a venderlas en un puesto en la calle y hoy completa <strong>5 años</strong> dedicados a este oficio.
+                </p>
+                <p class="small mb-0">
+                  Su constancia dio fruto: ahora atiende su <strong>nuevo localcito en la Cl. 16 #4-07</strong>, ubicado <strong>justo al frente</strong> de aquella esquina de la calle donde comenzó trabajando, ofreciendo tanto plantas medicinales como <strong>pociones de amor, riegos para el dinero y baños de suerte</strong>.
+                </p>
+              </div>
+              <div class="col-md-4">
+                <div class="bg-white border border-2 border-dark p-3 small">
+                  <strong class="d-block mb-1">📍 El entorno: Cl. 16 #4-07, Ibagué</strong>
+                  <p class="mb-2">Ubicado sobre la Calle 16 entre carreras 4ª y 5ª en el centro comercial de Ibagué, corredor histórico de comercio popular, galerías y ventas tradicionales de plantas y esencias.</p>
+                  <p class="mb-0"><strong>Dato curioso:</strong> Es uno de los tramos peatonales más vivos del centro, donde los saberes campesinos y las creencias populares del Tolima se encuentran cada día.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GALERÍA DE 7 FOTOGRAFÍAS -->
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="0" role="button" tabindex="0">
+                <img src="assets/img/hierbas 1.jpg" alt="Luz Marina en su nuevo localcito de la Cl. 16 #4-07" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">1. El nuevo localcito</h3>
+                <p class="small mb-2">Luz Marina en la Cl. 16 #4-07, justo al frente de su antiguo puesto callejero.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="1" role="button" tabindex="0">
+                <img src="assets/img/hierbas 2.jpg" alt="Selección de hierbas medicinales y aromáticas" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">2. Saberes de cultivadora</h3>
+                <p class="small mb-2">Quien cultivó las plantas sabe reconocer la frescura de cada hoja desde el primer vistazo.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="2" role="button" tabindex="0">
+                <img src="assets/img/hierbas 3.jpg" alt="Manojos de plantas medicinales organizados" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">3. Cinco años de oficio</h3>
+                <p class="small mb-2">Media década compartiendo remedios caseros, aromáticas y preparados con los vecinos del centro.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="3" role="button" tabindex="0">
+                <img src="assets/img/hierbas 4.jpg" alt="Detalle de hierbas frescas en el puesto" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">4. Del surco al mostrador</h3>
+                <p class="small mb-2">Aromas de manzanilla, eucalipto, romero, ruda y hierbabuena que llenan el local desde temprano.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="4" role="button" tabindex="0">
+                <img src="assets/img/hierbas 5.jpg" alt="Preparación de atados de hierbas" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">5. Manos que conocen la tierra</h3>
+                <p class="small mb-2">Cada atado y cada frasco reúne la experiencia de sus años en el cultivo y su cercanía con la gente.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="ficha-papel-interior bg-white h-100 foto-galeria-card" data-lightbox-idx="5" role="button" tabindex="0">
+                <img src="assets/img/hierbas 6.jpg" alt="Variedad de plantas del puesto de Luz Marina" class="img-punto mb-2">
+                <h3 class="fs-5 mb-1">6. Memoria frente a la calle</h3>
+                <p class="small mb-2">Mirar al frente es recordar el puesto callejero donde empezó esta historia hace cinco años.</p>
+                <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOTO 7 DESTACADA EN ANCHO COMPLETO -->
+          <div class="mt-3">
+            <div class="ficha-papel-interior bg-white foto-galeria-card" data-lightbox-idx="6" role="button" tabindex="0">
+              <div class="row g-3 align-items-center">
+                <div class="col-md-5">
+                  <img src="assets/img/hierbas 7.jpg" alt="Panorámica del local de hierbas de Luz Marina" class="img-punto mb-0">
+                </div>
+                <div class="col-md-7">
+                  <h3 class="fs-4 mb-1">7. Un sueño que echó raíces</h3>
+                  <p class="small mb-2">Hoy su localcito en la Cl. 16 #4-07 es punto de encuentro para quienes buscan alivio natural, baños de buena suerte y una conversación amable en medio del afán del centro.</p>
+                  <span class="enlace-ficha">Ampliar fotografía 🔍</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOSTRADOR INTERACTIVO: PLANTAS MEDICINALES + POCIONES DE AMOR Y DINERO -->
+          <div class="ficha-papel-interior mt-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <h3 class="mb-0">El Mostrador de Luz Marina: Plantas y Pociones de la 16</h3>
+              <div class="d-flex gap-1" role="group" aria-label="Filtrar productos de Luz Marina">
+                <button type="button" id="filtroPlantas" class="btn btn-sm btn-success rounded-0 fw-bold">🌿 Plantas Medicinales (8)</button>
+                <button type="button" id="filtroPociones" class="btn btn-sm btn-outline-dark rounded-0 fw-bold">✨ Pociones, Amor y Dinero (4)</button>
+              </div>
+            </div>
+            <p class="small mb-3">Además de hierbas frescas cultivadas, la gente le compra muchísimo sus <strong>pociones de amor, riegos para el dinero y baños de suerte</strong>. Selecciona cualquier producto para ver cómo lo piden en la Cl. 16 #4-07:</p>
+            <div class="row g-3 align-items-stretch">
+              <div class="col-md-5 d-grid gap-2" id="botiquinBotones"></div>
+              <div class="col-md-7">
+                <div class="bg-white border border-2 border-dark p-3 h-100 d-flex flex-column justify-content-center" id="botiquinDetalle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. NOVELA CORTA: CUENTOS DEL GALARZA (CAPÍTULOS I AL IX) -->
+      <section id="cuentos-galarza" class="bloque-detalle py-4 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5">
+          <span class="etiqueta-sello">07 • NOVELA CORTA • CRA. 3 #18-109</span>
+          <h2 class="titulo-bloque mt-3">CUENTOS DEL GALARZA — PRIMERA EDICIÓN ARTESANAL (2026)</h2>
+          <p class="pregunta-clave mb-3">“Para ellos, por supuesto.” — Escrito en Ibagué por Johan David Fonseca Fajardo.</p>
+
+          <div class="row g-4">
+            <!-- COLUMNA IZQUIERDA: PORTADA, DESCARGA PDF, ÍNDICE Y FICHA DEL TERRITORIO -->
+            <div class="col-lg-4">
+              <div class="ficha-papel-interior h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <img src="assets/img/portada-libros.jpg" alt="Cartel Cuentos del Galarza" class="img-poster-ficha mx-auto d-block mb-3">
+
+                  <div class="d-grid gap-2 mb-3">
+                    <a href="assets/docs/libro-final.pdf" target="_blank" rel="noopener" class="btn-fanzine-rojo justify-content-center text-decoration-none">
+                      📄 ABRIR / DESCARGAR LIBRO PDF (28 PÁGS.)
+                    </a>
+                  </div>
+
+                  <h3 class="fs-5 mb-2">Índice de Capítulos (I – IX)</h3>
+                  <div id="botonesCuentos" class="d-grid gap-1 mt-2 mb-3" style="max-height: 290px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="bg-white border border-2 border-dark p-3 small">
+                  <strong class="d-block mb-1">📍 Ubicación actual: Cra. 3 #18-109</strong>
+                  <p class="mb-2">Frente al <strong>Parque Andrés López de Galarza</strong>, los estantes rojos de <strong>Cheno, Luz Mila y Luis</strong> reúnen novelas físicas y memoria viva tras años de lucha en el centro de Ibagué (de la 15 con Tercera y el restaurante de <strong>Leonor</strong> al encuentro con <strong>Yadira</strong> y la reubicación digna).</p>
+                  <p class="mb-0"><strong>Créditos:</strong> © 2026, Johan David Fonseca Fajardo. Todos los derechos reservados.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: LECTOR DE LOS 9 CAPÍTULOS -->
+            <div class="col-lg-8">
+              <div class="ficha-papel-interior bg-white h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 pb-2 border-bottom border-dark">
+                    <span id="cuentoProgreso" class="badge bg-dark">Capítulo I de IX</span>
+                    <button type="button" id="btnLeerCuento" class="btn-explorar-ciudad py-1 px-2">🔊 Escuchar capítulo en voz alta</button>
+                  </div>
+                  <h3 id="cuentoTitulo" class="fs-3 mt-2 fw-bold"></h3>
+                  <p id="cuentoSub" class="pregunta-clave fs-5 mb-3"></p>
+                  <div id="cuentoCuerpo" class="lector-novela-cuerpo lh-base"></div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 pt-3 border-top border-dark">
+                  <button type="button" id="btnPrevCuento" class="btn-explorar-mapa py-1 px-3">&larr; Capítulo anterior</button>
+                  <button type="button" id="btnNextCuento" class="btn-explorar-ciudad py-1 px-3">Siguiente capítulo &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. PARTICIPA -->
+      <section id="participa" class="bloque-detalle py-5 px-3 px-md-4">
+        <div class="hoja-bitacora p-4 p-md-5 mx-auto" style="max-width:820px;">
+          <span class="etiqueta-sello">08 • PARTICIPA EN EL ARCHIVO</span>
+          <h2 class="titulo-bloque mt-3">PROPÓN UN NUEVO PUNTO EN IBAGUÉ</h2>
+          <p class="small mb-3">¿Conoces otro oficio tradicional en algún barrio o dirección de Ibagué que deba sumarse a este mapa?</p>
+          <form id="formAporte" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombreAporte" class="form-label fw-bold">Tu nombre</label>
+                <input type="text" id="nombreAporte" maxlength="80" class="form-control border-2 border-dark rounded-0" placeholder="Ej. Camila" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lugarAporte" class="form-label fw-bold">Dirección o barrio en Ibagué</label>
+                <input type="text" id="lugarAporte" maxlength="120" class="form-control border-2 border-dark rounded-0" placeholder="Ej. Cra. 5 con Calle 28 / El Salado" required>
+              </div>
+              <div class="col-12">
+                <label for="historiaAporte" class="form-label fw-bold">Historia o personaje invisible</label>
+                <textarea id="historiaAporte" rows="3" maxlength="500" class="form-control border-2 border-dark rounded-0" placeholder="Cuéntanos qué hace y por qué es importante para el sector..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn-explorar-ciudad mt-3">PUBLICAR EN EL MURO DE VOCES</button>
+            <p id="estadoAporte" class="small fw-bold mt-2 mb-0" role="status" aria-live="polite"></p>
+          </form>
+          <div id="listaAportes" class="mt-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX UNIFICADO (FOTOGRAFÍAS E HISTORIETA) -->
+  <div id="lightboxModal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitulo" aria-hidden="true">
+    <div class="lightbox-card">
+      <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+        <strong id="lightboxTitulo">Vista ampliada</strong>
+        <button type="button" id="btnCerrarLightbox" class="btn-fanzine-rojo py-1 px-2">Cerrar ✕</button>
+      </div>
+      <img id="lightboxImg" src="assets/img/hierbas 1.jpg" alt="Imagen ampliada">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2">
+        <p id="lightboxDesc" class="small mb-0 flex-grow-1"></p>
+        <div class="d-flex gap-2">
+          <button type="button" id="btnPrevFoto" class="btn-explorar-mapa py-1 px-2">&larr; Anterior</button>
+          <button type="button" id="btnNextFoto" class="btn-explorar-ciudad py-1 px-2">Siguiente &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
