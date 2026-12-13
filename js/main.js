@@ -192,10 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el) {
       try {
         const map = L.map('mapaPrincipalIbague').setView([4.4330, -75.2300], 13);
-        L.tileLayer('[https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/](https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/){z}/{y}/{x}', {
-          attribution: 'Cartografía &copy; Esri • Archivo Ibagué Invisible',
-          maxZoom: 19
-        }).addTo(map);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri',
+  maxZoom: 19
+}).addTo(map);
 
         const coordsRuta = puntos.map((p) => p.coords);
         L.polyline(coordsRuta, {
